@@ -1,0 +1,13 @@
+.git
+.agents
+.neon
+.env
+.env.*
+.vercel
+node_modules
+admin/node_modules
+admin/dist
+vite-err.log
+vite-out.log
+w7.pdf
+skills-lock.json

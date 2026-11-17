@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   web:
     image: nginx:alpine
@@ -12,10 +10,17 @@ services:
       - php
 
   php:
+    image: svyatzy-php:latest
     build:
       context: ./php
+    env_file:
+      - path: .env.local
+        required: false
+    environment:
+      JWT_SECRET: ${JWT_SECRET:-SvyatzyAdmin_v1_MegaSuperSecretKey}
     volumes:
       - ./src:/var/www/html
+      - ./php/zz-clear-env.conf:/usr/local/etc/php-fpm.d/zz-clear-env.conf
 
   db:
     image: postgres:15-alpine

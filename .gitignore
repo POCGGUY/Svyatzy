@@ -1,0 +1,7 @@
+.env
+.neon
+.vercel
+node_modules/
+.env.local
+vite-err.log
+vite-out.log

@@ -1,4 +1,18 @@
 DROP TABLE IF EXISTS events;
+DROP TABLE IF EXISTS users;
+
+CREATE TABLE users (
+    id SERIAL PRIMARY KEY,
+    login VARCHAR(64) NOT NULL UNIQUE,
+    pass_hash VARCHAR(255) NOT NULL,
+    name VARCHAR(120) NOT NULL DEFAULT '',
+    role VARCHAR(32) NOT NULL DEFAULT 'admin',
+    is_active BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+-- login: admin / password: admin12345
+INSERT INTO users (login, pass_hash, name, role, is_active) VALUES
+('admin', '$2y$12$nr.w7pAVDF5iQVrPYdR8W.M402Exiy7Ya/siTLSe23PJIEFbEhADi', 'Administrator', 'admin', TRUE);
 
 CREATE TABLE events (
     id SERIAL PRIMARY KEY,

@@ -1,0 +1,31 @@
+:{$PORT:80} {
+	encode zstd gzip
+	request_body {
+		max_size 8MB
+	}
+
+	handle /admin {
+		redir * /admin/ 308
+	}
+
+	handle_path /admin/* {
+		root * /app/public/admin
+		try_files {path} /index.html
+		file_server
+	}
+
+	handle /api/* {
+		root * /app/public
+		rewrite * /api/index.php?__route={http.request.uri.path}&{http.request.uri.query}
+		php
+	}
+
+	handle /uploads/* {
+		root * /app/public
+		rewrite * /uploads.php?__route={http.request.uri.path}
+		php
+	}
+
+	root * /app/public
+	php_server
+}
